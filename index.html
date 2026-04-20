@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mindset Shift — Your Daily Coaching Partner</title>
+  <meta name="description" content="Get daily quotes, life advice & personal growth tips delivered straight to your lock screen and notifications. 100% offline. Free." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #0a0a0f;
+      --surface: #12121a;
+      --gold: #c9a84c;
+      --gold-light: #e8c97a;
+      --cream: #f0e6d0;
+      --muted: #5a5a72;
+      --text: #d4cfc8;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Mono', monospace;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.6;
+    }
+
+    /* HERO */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 4rem 2rem;
+      overflow: hidden;
+    }
+    .hero-glow {
+      position: absolute;
+      width: 700px; height: 700px;
+      background: radial-gradient(ellipse at center, rgba(201,168,76,0.12) 0%, transparent 70%);
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+    }
+    .hero-ring {
+      position: absolute;
+      border-radius: 50%;
+      border: 1px solid rgba(201,168,76,0.07);
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      animation: pulse-ring 6s ease-in-out infinite;
+    }
+    .hero-ring:nth-child(1) { width: 400px; height: 400px; animation-delay: 0s; }
+    .hero-ring:nth-child(2) { width: 600px; height: 600px; animation-delay: 1.5s; }
+    .hero-ring:nth-child(3) { width: 800px; height: 800px; animation-delay: 3s; }
+    @keyframes pulse-ring {
+      0%, 100% { opacity: 0.3; transform: translate(-50%, -50%) scale(1); }
+      50% { opacity: 0.08; transform: translate(-50%, -50%) scale(1.03); }
+    }
+
+    /* APP ICON */
+    .app-icon-wrap {
+      position: relative;
+      z-index: 1;
+      margin-bottom: 1.8rem;
+      opacity: 0;
+      animation: fade-up 0.7s ease forwards 0.1s;
+    }
+    .app-icon {
+      width: 96px;
+      height: 96px;
+      border-radius: 22px;
+      box-shadow: 0 0 40px rgba(201,168,76,0.25), 0 8px 32px rgba(0,0,0,0.6);
+      display: block;
+    }
+
+    .badge {
+      display: inline-block;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.65rem;
+      font-weight: 400;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      border: 1px solid rgba(201,168,76,0.3);
+      padding: 0.4rem 1.2rem;
+      border-radius: 100px;
+      margin-bottom: 2rem;
+      position: relative;
+      z-index: 1;
+      opacity: 0;
+      animation: fade-up 0.8s ease forwards 0.25s;
+    }
+    h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3.5rem, 9vw, 7rem);
+      font-weight: 300;
+      line-height: 1.05;
+      color: var(--cream);
+      letter-spacing: -0.01em;
+      position: relative;
+      z-index: 1;
+      opacity: 0;
+      animation: fade-up 0.9s ease forwards 0.4s;
+    }
+    h1 em { font-style: italic; color: var(--gold-light); }
+    .hero-sub {
+      font-family: 'DM Mono', monospace;
+      font-size: clamp(0.75rem, 2vw, 0.85rem);
+      font-weight: 300;
+      color: var(--muted);
+      letter-spacing: 0.08em;
+      max-width: 480px;
+      line-height: 1.9;
+      margin-top: 2rem;
+      position: relative;
+      z-index: 1;
+      opacity: 0;
+      animation: fade-up 0.9s ease forwards 0.6s;
+    }
+    .cta-group {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 3rem;
+      position: relative;
+      z-index: 1;
+      opacity: 0;
+      animation: fade-up 0.9s ease forwards 0.8s;
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      background: var(--gold);
+      color: #0a0a0f;
+      text-decoration: none;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.75rem;
+      font-weight: 400;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0.9rem 2rem;
+      border-radius: 4px;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); }
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--muted);
+      text-decoration: none;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.9rem 1.5rem;
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 4px;
+      transition: color 0.2s, border-color 0.2s;
+    }
+    .btn-ghost:hover { color: var(--cream); border-color: rgba(255,255,255,0.2); }
+
+    /* DIVIDER */
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+    .divider::before, .divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(201,168,76,0.2), transparent);
+    }
+    .divider span {
+      font-size: 0.6rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    /* SECTIONS */
+    section { padding: 6rem 2rem; position: relative; z-index: 1; }
+    .section-label {
+      font-size: 0.62rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      text-align: center;
+      margin-bottom: 1rem;
+    }
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-weight: 300;
+      color: var(--cream);
+      text-align: center;
+      margin-bottom: 4rem;
+      line-height: 1.2;
+    }
+
+    /* FEATURES */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5px;
+      max-width: 1000px;
+      margin: 0 auto;
+      background: rgba(201,168,76,0.08);
+      border: 1px solid rgba(201,168,76,0.08);
+    }
+    .feature-card {
+      background: var(--bg);
+      padding: 2.5rem 2rem;
+      transition: background 0.2s;
+    }
+    .feature-card:hover { background: var(--surface); }
+    .feature-icon { font-size: 1.4rem; margin-bottom: 1.2rem; display: block; }
+    .feature-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem;
+      font-weight: 400;
+      color: var(--cream);
+      margin-bottom: 0.8rem;
+      letter-spacing: 0.02em;
+    }
+    .feature-desc { font-size: 0.72rem; line-height: 1.9; color: var(--muted); font-weight: 300; }
+
+    /* QUOTE */
+    .quote-section {
+      background: var(--surface);
+      border-top: 1px solid rgba(201,168,76,0.1);
+      border-bottom: 1px solid rgba(201,168,76,0.1);
+    }
+    blockquote { max-width: 700px; margin: 0 auto; text-align: center; }
+    blockquote p {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.5rem, 4vw, 2.5rem);
+      font-weight: 300;
+      font-style: italic;
+      color: var(--cream);
+      line-height: 1.5;
+    }
+    blockquote cite {
+      display: block;
+      margin-top: 1.5rem;
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-style: normal;
+    }
+
+    /* STATS */
+    .stats-row {
+      display: flex;
+      justify-content: center;
+      gap: 4rem;
+      flex-wrap: wrap;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .stat { text-align: center; }
+    .stat-value {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3.5rem;
+      font-weight: 300;
+      color: var(--gold-light);
+      line-height: 1;
+      display: block;
+    }
+    .stat-label {
+      font-size: 0.62rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 0.5rem;
+    }
+
+    /* CATEGORIES */
+    .categories {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      justify-content: center;
+      max-width: 700px;
+      margin: 3rem auto 0;
+    }
+    .category-tag {
+      font-size: 0.65rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gold);
+      border: 1px solid rgba(201,168,76,0.2);
+      padding: 0.5rem 1.2rem;
+      border-radius: 100px;
+      background: rgba(201,168,76,0.04);
+    }
+
+    /* ADS DISCLOSURE */
+    .ads-section {
+      background: rgba(201,168,76,0.03);
+      border: 1px solid rgba(201,168,76,0.1);
+      max-width: 700px;
+      margin: 0 auto;
+      padding: 3rem;
+      border-radius: 2px;
+      text-align: center;
+    }
+    .ads-section h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      font-weight: 400;
+      color: var(--cream);
+      margin-bottom: 1rem;
+    }
+    .ads-section p { font-size: 0.72rem; line-height: 2; color: var(--muted); }
+    .ads-section a { color: var(--gold); text-decoration: none; }
+
+    /* FOOTER */
+    footer {
+      padding: 3rem 2rem;
+      border-top: 1px solid rgba(255,255,255,0.04);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.5rem;
+      position: relative;
+      z-index: 1;
+    }
+    .footer-logo-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+    .footer-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+    }
+    .footer-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem;
+      font-weight: 300;
+      color: var(--cream);
+      letter-spacing: 0.1em;
+    }
+    .footer-links {
+      display: flex;
+      gap: 2rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .footer-links a {
+      font-size: 0.62rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .footer-links a:hover { color: var(--gold); }
+    .footer-copy { font-size: 0.6rem; color: var(--muted); opacity: 0.5; letter-spacing: 0.1em; }
+
+    @keyframes fade-up {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body>
+
+  <section class="hero">
+    <div class="hero-glow"></div>
+    <div class="hero-ring"></div>
+    <div class="hero-ring"></div>
+    <div class="hero-ring"></div>
+
+    <div class="app-icon-wrap">
+      <img src="app_icon.png" alt="Mindset Shift App Icon" class="app-icon" />
+    </div>
+
+    <span class="badge">Now completely free · App Store</span>
+
+    <h1>Mindset<br /><em>Shift.</em></h1>
+
+    <p class="hero-sub">
+      Daily quotes, life advice & personal growth tips<br />
+      delivered straight to your lock screen and notifications.<br />
+      250+ insights. 100% offline. No account. No internet needed.
+    </p>
+
+    <div class="cta-group">
+      <a href="https://apps.apple.com/us/app/mindset-shift/id6761482405" class="btn-primary">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+        Download on the App Store
+      </a>
+      <a href="https://gentelmandi.github.io/privacy-policy/" class="btn-ghost">
+        Privacy Policy ↗
+      </a>
+    </div>
+  </section>
+
+  <div class="divider reveal"><span>What you get</span></div>
+
+  <section>
+    <p class="section-label reveal">Features</p>
+    <h2 class="section-title reveal">Built for your<br /><em>daily rhythm</em></h2>
+
+    <div class="features-grid">
+      <div class="feature-card reveal">
+        <span class="feature-icon">🔔</span>
+        <h3 class="feature-title">Smart Notifications</h3>
+        <p class="feature-desc">Receive coaching messages directly in your notification panel and lock screen. Set your preferred frequency — every 15 minutes to every 4 hours.</p>
+      </div>
+      <div class="feature-card reveal">
+        <span class="feature-icon">📵</span>
+        <h3 class="feature-title">100% Offline</h3>
+        <p class="feature-desc">No internet connection required. Your coaching works on a plane, in the subway, or anywhere. All content is stored locally on your device.</p>
+      </div>
+      <div class="feature-card reveal">
+        <span class="feature-icon">♾️</span>
+        <h3 class="feature-title">250+ Insights, Infinite Loop</h3>
+        <p class="feature-desc">Over 250 carefully curated quotes and life advice that loop continuously — so you always have fresh motivation, day after day, without repetition fatigue.</p>
+      </div>
+      <div class="feature-card reveal">
+        <span class="feature-icon">🎯</span>
+        <h3 class="feature-title">Choose Your Focus</h3>
+        <p class="feature-desc">Select the growth areas that matter to you — personal development, financial freedom, love & relationships, parenting, and more.</p>
+      </div>
+      <div class="feature-card reveal">
+        <span class="feature-icon">🔒</span>
+        <h3 class="feature-title">Private by Design</h3>
+        <p class="feature-desc">No account required. No sign-up. Your preferences stay on your device and are permanently deleted when you uninstall the app.</p>
+      </div>
+      <div class="feature-card reveal">
+        <span class="feature-icon">✦</span>
+        <h3 class="feature-title">Premium Design</h3>
+        <p class="feature-desc">A refined Glassmorphism interface with smooth animations, Light, Dark & System theme modes — every interaction feels polished and intentional.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="quote-section">
+    <blockquote class="reveal">
+      <p>"Most people wait for motivation.<br />High achievers schedule it."</p>
+      <cite>The Mindset Shift Philosophy</cite>
+    </blockquote>
+  </section>
+
+  <section>
+    <p class="section-label reveal">By the numbers</p>
+    <div class="stats-row">
+      <div class="stat reveal">
+        <span class="stat-value">5+</span>
+        <span class="stat-label">Growth Categories</span>
+      </div>
+      <div class="stat reveal">
+        <span class="stat-value">250+</span>
+        <span class="stat-label">Curated Insights</span>
+      </div>
+      <div class="stat reveal">
+        <span class="stat-value">∞</span>
+        <span class="stat-label">Daily Delivery</span>
+      </div>
+      <div class="stat reveal">
+        <span class="stat-value">0</span>
+        <span class="stat-label">Data Collected</span>
+      </div>
+    </div>
+
+    <div class="categories reveal">
+      <span class="category-tag">Personal Growth</span>
+      <span class="category-tag">Financial Freedom</span>
+      <span class="category-tag">Luxury Lifestyle</span>
+      <span class="category-tag">Love & Relationships</span>
+      <span class="category-tag">Parenting</span>
+    </div>
+  </section>
+
+  <section style="padding: 2rem 2rem 6rem;">
+    <div class="ads-section reveal">
+      <h3>About Advertising</h3>
+      <p>
+        Mindset Shift is free and supported by non-intrusive ads.<br />
+        Ads are served by <a href="https://appodeal.com" target="_blank" rel="noopener">Appodeal</a>, a trusted ad mediation platform.<br />
+        You may be asked to consent to personalized advertising when you first launch the app.<br /><br />
+        We do not collect, store, or sell any personal data.<br />
+        Ad delivery is fully managed by Appodeal on our behalf.<br /><br />
+        <a href="https://appodeal.com/privacy-policy/" target="_blank" rel="noopener">Appodeal Privacy Policy</a>
+        &nbsp;·&nbsp;
+        <a href="https://gentelmandi.github.io/privacy-policy/">Our Privacy Policy</a>
+      </p>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-logo-wrap">
+      <img src="app_icon.png" alt="Mindset Shift" class="footer-icon" />
+      <span class="footer-logo">Mindset Shift</span>
+    </div>
+    <nav class="footer-links">
+      <a href="https://apps.apple.com/us/app/mindset-shift/id6761482405">App Store</a>
+      <a href="https://gentelmandi.github.io/privacy-policy/">Privacy Policy</a>
+      <a href="mailto:gentelmandi@gmail.com">Contact</a>
+    </nav>
+    <p class="footer-copy">© 2026 MobDi · All rights reserved · iOS only</p>
+  </footer>
+
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => entry.target.classList.add('visible'), i * 80);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
